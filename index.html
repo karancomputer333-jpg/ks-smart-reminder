@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pa">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b67"><title>KS Smart Reminder</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--navy:#173b67;--blue:#2463a6;--bg:#f3f6fb;--ink:#172033;--muted:#68758a;--line:#e1e7f0;--red:#b42318;--green:#16834a;--amber:#a15c00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#173b67,#2765a4);color:white;padding:20px max(16px,calc((100% - 1100px)/2));}
+h1{margin:0;font-size:24px}header p{margin:5px 0 0;color:#dce9f8}
+main{max-width:1100px;margin:18px auto;padding:0 14px 36px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat,.panel,.task{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 2px 8px #152b4a08}
+.stat strong{display:block;font-size:25px;color:var(--navy)}.stat span{color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:350px 1fr;gap:14px}.panel h2{font-size:18px;margin:0 0 12px}
+label{display:block;font-size:13px;color:#44516a;margin:10px 0 5px}input,textarea,select{width:100%;padding:10px 11px;border:1px solid #ccd5e2;border-radius:9px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:72px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button{border:0;border-radius:9px;padding:10px 13px;font:600 14px system-ui;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:#eaf1fa;color:var(--navy)}.danger{background:#fff0ef;color:var(--red)}.success{background:#e8f7ee;color:var(--green)}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar input{flex:1;min-width:160px}
+.task{margin-bottom:9px}.tasktop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.task h3{margin:0 0 4px;font-size:16px}.muted{color:var(--muted);font-size:13px}.desc{white-space:pre-wrap;margin:9px 0;font-size:14px}.pill{display:inline-block;border-radius:99px;padding:3px 8px;font-size:11px;font-weight:700;background:#edf2f8;color:#40516a;margin:3px 4px 0 0}.pill.red{background:#ffebe9;color:#b42318}.pill.green{background:#e8f7ee;color:#16834a}.pill.amber{background:#fff3d8;color:#8a5100}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}.hidden{display:none!important}.foot{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.5}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}header{padding:17px 15px}h1{font-size:21px}.tasktop{display:block}}
+</style></head>
+<body>
+<header><h1>KS Smart Reminder</h1><p>Pending Work • Customer Follow-up • Last Date Alerts</p></header>
+<main>
+<section class="stats">
+<div class="stat"><strong id="total">0</strong><span>ਕੁੱਲ ਕੰਮ</span></div>
+<div class="stat"><strong id="pending">0</strong><span>Pending</span></div>
+<div class="stat"><strong id="today">0</strong><span>ਅੱਜ ਕਰਨੇ</span></div>
+<div class="stat"><strong id="done">0</strong><span>Completed</span></div>
+</section>
+<div class="layout">
+<section class="panel">
+<h2 id="formTitle">ਨਵਾਂ Pending ਕੰਮ ਜੋੜੋ</h2>
+<form id="taskForm">
+<input type="hidden" id="taskId">
+<label>ਗਾਹਕ ਦਾ ਨਾਮ *</label><input id="customer" required placeholder="ਜਿਵੇਂ: ਗੁਰਪ੍ਰੀਤ ਸਿੰਘ">
+<div class="grid2">
+<div><label>ਮੋਬਾਈਲ ਨੰਬਰ</label><input id="phone" inputmode="tel" placeholder="ਮੋਬਾਈਲ ਨੰਬਰ"></div>
+<div><label>ਕੰਮ ਦੀ ਕਿਸਮ</label><select id="category"><option>Certificate</option><option>PAN Card</option><option>Aadhaar</option><option>Job Form</option><option>CSC Work</option><option>Bank Work</option><option>Other</option></select></div>
+</div>
+<label>ਕਿਹੜਾ ਕੰਮ ਬਾਕੀ ਹੈ? *</label><textarea id="work" required placeholder="ਕੰਮ ਦੀ ਪੂਰੀ ਜਾਣਕਾਰੀ ਲਿਖੋ..."></textarea>
+<div class="grid2">
+<div><label>Reminder ਦੀ ਤਾਰੀਖ</label><input id="remDate" type="date"></div>
+<div><label>Reminder ਦਾ ਸਮਾਂ</label><input id="remTime" type="time"></div>
+</div>
+<div class="grid2">
+<div><label>Last Date (ਜੇ ਹੋਵੇ)</label><input id="deadline" type="date"></div>
+<div><label>Priority</label><select id="priority"><option>Normal</option><option>Urgent</option><option>Very Urgent</option></select></div>
+</div>
+<label>ਨੋਟ (ਵਿਕਲਪਿਕ)</label><input id="notes" placeholder="ਕੋਈ ਹੋਰ ਜਾਣਕਾਰੀ">
+<div class="actions"><button class="primary" type="submit" id="saveBtn">ਕੰਮ Save ਕਰੋ</button><button class="secondary" type="button" id="resetBtn">Clear</button></div>
+</form>
+<div class="foot">Reminder ਸਮੇਂ app ਖੁੱਲ੍ਹੀ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ। Browser notification ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।</div>
+</section>
+<section>
+<div class="panel">
+<div class="toolbar">
+<input id="search" placeholder="ਗਾਹਕ ਜਾਂ ਕੰਮ Search ਕਰੋ...">
+<select id="filter" style="max-width:155px"><option value="pending">Pending ਕੰਮ</option><option value="all">ਸਾਰੇ ਕੰਮ</option><option value="today">ਅੱਜ ਦੇ ਕੰਮ</option><option value="urgent">Urgent / Last Date</option><option value="done">Completed</option></select>
+<button class="secondary" id="notifyBtn">🔔 Notification ਚਾਲੂ</button>
+</div>
+<div id="taskList"></div>
+</div>
+<div class="panel" style="margin-top:12px">
+<h2>Backup ਅਤੇ Data</h2>
+<div class="actions">
+<button class="secondary" id="exportBtn">⬇ Backup Download</button>
+<button class="secondary" id="importBtn">⬆ Backup Restore</button>
+<button class="secondary" id="installBtn">📲 Install App</button>
+<input type="file" id="importFile" accept="application/json" class="hidden">
+</div>
+<p class="foot">Data ਇਸ device/browser ਵਿੱਚ ਵੀ save ਹੁੰਦਾ ਹੈ ਅਤੇ Cloud Login ਕਰਨ ਤੋਂ ਬਾਅਦ ਦੋਵਾਂ devices ਵਿਚ Sync ਹੋਵੇਗਾ।</p>
+</div>
+</section>
+</div>
+
+<div class="panel" style="margin-top:14px">
+<h2>☁️ Cloud Sync — PC ਅਤੇ Mobile</h2>
+<p class="muted">ਇੱਕੋ Email ਨਾਲ Login ਕਰਕੇ ਆਪਣੀ Pending List ਦੋਵਾਂ ਡਿਵਾਈਸਾਂ 'ਤੇ Sync ਕਰੋ।</p>
+<div class="grid2"><div><label>Supabase Project URL</label><input id="cloudUrl" placeholder="https://xxxxx.supabase.co"></div><div><label>Supabase Anon / Publishable Key</label><input id="cloudKey" placeholder="eyJ..."></div></div>
+<div class="grid2"><div><label>Email</label><input id="cloudEmail" type="email" placeholder="ਤੁਹਾਡੀ Email"></div><div><label>Password</label><input id="cloudPassword" type="password" placeholder="ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰ"></div></div>
+<div class="actions"><button class="primary" id="cloudSave">Cloud Settings Save</button><button class="secondary" id="cloudSignup">Create Account</button><button class="secondary" id="cloudLogin">Login</button><button class="danger" id="cloudLogout">Logout</button><button class="success" id="cloudSyncNow">Sync Now</button></div>
+<div id="cloudStatus" class="foot">Cloud ਹਾਲੇ Connect ਨਹੀਂ ਹੈ।</div></div>
+</main>
+<script>
+const KEY='ks-smart-reminder-v1';let tasks=JSON.parse(localStorage.getItem(KEY)||'[]');let deferredPrompt=null;let alerted=new Set();
+const $=id=>document.getElementById(id);
+const todayStr=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){localStorage.setItem(KEY,JSON.stringify(tasks));render();window.dispatchEvent(new CustomEvent("ks-data-changed"))}
+function resetForm(){$('taskForm').reset();$('taskId').value='';$('formTitle').textContent='ਨਵਾਂ Pending ਕੰਮ ਜੋੜੋ';$('saveBtn').textContent='ਕੰਮ Save ਕਰੋ'}
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();let id=$('taskId').value||String(Date.now());let old=tasks.find(t=>t.id===id);let t={id,customer:$('customer').value.trim(),phone:$('phone').value.trim(),category:$('category').value,work:$('work').value.trim(),remDate:$('remDate').value,remTime:$('remTime').value,deadline:$('deadline').value,priority:$('priority').value,notes:$('notes').value.trim(),done:old?.done||false,created:old?.created||Date.now()};let i=tasks.findIndex(x=>x.id===id);if(i>=0)tasks[i]=t;else tasks.unshift(t);persist();resetForm()});
+$('resetBtn').onclick=resetForm;
+function dateText(s){if(!s)return 'ਨਹੀਂ ਦਿੱਤੀ';let [y,m,d]=s.split('-');return `${d}-${m}-${y}`}
+function render(){let p=tasks.filter(t=>!t.done),d=tasks.filter(t=>t.done);$('total').textContent=tasks.length;$('pending').textContent=p.length;$('done').textContent=d.length;$('today').textContent=p.filter(t=>t.remDate===todayStr()||t.deadline===todayStr()).length;
+let q=$('search').value.toLowerCase(),f=$('filter').value;let arr=tasks.filter(t=>{let hit=[t.customer,t.phone,t.work,t.category,t.notes].join(' ').toLowerCase().includes(q);let match=f==='all'?true:f==='done'?t.done:f==='today'?!t.done&&(t.remDate===todayStr()||t.deadline===todayStr()):f==='urgent'?!t.done&&(t.priority!=='Normal'||(t.deadline&&t.deadline<=todayStr())):!t.done;return hit&&match});
+arr.sort((a,b)=>{if(a.done!==b.done)return a.done?1:-1;return (a.remDate||a.deadline||'9999').localeCompare(b.remDate||b.deadline||'9999')});
+$('taskList').innerHTML=arr.length?arr.map(t=>{let late=t.deadline&&t.deadline<todayStr()&&!t.done,near=t.deadline&&t.deadline<=todayStr()&&!t.done;return `<article class="task"><div class="tasktop"><div><h3>${esc(t.customer)}</h3><div class="muted">${esc(t.category)} ${t.phone?' • '+esc(t.phone):''}</div></div><div>${t.done?'<span class="pill green">Completed</span>':late?'<span class="pill red">Last Date ਲੰਘ ਗਈ</span>':near?'<span class="pill amber">Last Date ਅੱਜ</span>':''}<span class="pill">${esc(t.priority)}</span></div></div><div class="desc">${esc(t.work)}</div><div class="muted">Reminder: ${dateText(t.remDate)} ${esc(t.remTime||'')} &nbsp; | &nbsp; Last Date: ${dateText(t.deadline)}</div>${t.notes?`<div class="muted">ਨੋਟ: ${esc(t.notes)}</div>`:''}<div class="actions">${!t.done?`<button class="success" onclick="completeTask('${t.id}')">✓ Completed</button>`:`<button class="secondary" onclick="reopenTask('${t.id}')">↩ ਦੁਬਾਰਾ Pending</button>`}<button class="secondary" onclick="editTask('${t.id}')">Edit</button><button class="danger" onclick="deleteTask('${t.id}')">Delete</button></div></article>`}).join(''):'<div class="empty">ਇੱਥੇ ਕੋਈ ਕੰਮ ਨਹੀਂ ਮਿਲਿਆ। ਨਵਾਂ ਕੰਮ ਖੱਬੇ ਪਾਸੇ ਜੋੜੋ।</div>'}
+window.completeTask=id=>{let t=tasks.find(x=>x.id===id);if(t){t.done=true;persist()}};
+window.reopenTask=id=>{let t=tasks.find(x=>x.id===id);if(t){t.done=false;persist()}};
+window.deleteTask=id=>{if(confirm('ਕੀ ਇਹ ਕੰਮ Delete ਕਰਨਾ ਹੈ?')){tasks=tasks.filter(x=>x.id!==id);persist()}};
+window.editTask=id=>{let t=tasks.find(x=>x.id===id);if(!t)return;for(let k of ['customer','phone','category','work','remDate','remTime','deadline','priority','notes'])$(k).value=t[k]||'';$('taskId').value=id;$('formTitle').textContent='Pending ਕੰਮ Edit ਕਰੋ';$('saveBtn').textContent='Update ਕਰੋ';window.scrollTo({top:0,behavior:'smooth'})};
+$('search').oninput=render;$('filter').onchange=render;
+$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){alert('ਇਹ browser notification support ਨਹੀਂ ਕਰਦਾ।');return}let p=await Notification.requestPermission();alert(p==='granted'?'Notification ਚਾਲੂ ਹੋ ਗਈ।':'Notification permission ਨਹੀਂ ਮਿਲੀ।')};
+function checkReminders(){if(!('Notification'in window)||Notification.permission!=='granted')return;let now=new Date();for(let t of tasks){if(t.done||!t.remDate||!t.remTime)continue;let when=new Date(t.remDate+'T'+t.remTime);let key=t.id+'-'+t.remDate+'-'+t.remTime;if(when<=now&&!alerted.has(key)){alerted.add(key);new Notification('KS Smart Reminder',{body:`${t.customer}: ${t.work}`,tag:key});}}}
+setInterval(checkReminders,20000);checkReminders();
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({app:'KS Smart Reminder',version:1,exported:new Date().toISOString(),tasks},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='KS-Smart-Reminder-Backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());let incoming=Array.isArray(data)?data:data.tasks;if(!Array.isArray(incoming))throw Error();if(confirm('Restore ਕਰਨ ਨਾਲ ਮੌਜੂਦਾ list ਦੀ ਥਾਂ backup ਵਾਲੀ list ਆ ਜਾਵੇਗੀ। ਜਾਰੀ ਰੱਖਣਾ ਹੈ?')){tasks=incoming;persist();alert('Backup Restore ਹੋ ਗਿਆ।')}}catch{alert('ਇਹ ਸਹੀ KS Reminder backup file ਨਹੀਂ ਹੈ।')}e.target.value=''};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+$('installBtn').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}else alert('Chrome/Edge ਦੇ menu ਵਿੱਚੋਂ “Install app” ਜਾਂ “Add to Home Screen” ਚੁਣੋ।')};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+window.KSApp={getTasks:()=>tasks,setTasks:(v)=>{tasks=Array.isArray(v)?v:[];localStorage.setItem(KEY,JSON.stringify(tasks));render();}};
+render();
+</script><script type="module" src="./cloud.js"></script>
+</body></html>
