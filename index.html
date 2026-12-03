@@ -82,8 +82,8 @@ button{border:0;border-radius:9px;padding:10px 13px;font:600 14px system-ui;curs
 <p class="muted">ਇੱਕੋ Email ਨਾਲ Login ਕਰਕੇ ਆਪਣੀ Pending List ਦੋਵਾਂ ਡਿਵਾਈਸਾਂ 'ਤੇ Sync ਕਰੋ।</p>
 <div class="grid2"><div><label>Supabase Project URL</label><input id="cloudUrl" placeholder="https://xxxxx.supabase.co"></div><div><label>Supabase Anon / Publishable Key</label><input id="cloudKey" placeholder="eyJ..."></div></div>
 <div class="grid2"><div><label>Email</label><input id="cloudEmail" type="email" placeholder="ਤੁਹਾਡੀ Email"></div><div><label>Password</label><input id="cloudPassword" type="password" placeholder="ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰ"></div></div>
-<div class="actions"><button class="primary" id="cloudSave">Cloud Settings Save</button><button class="secondary" id="cloudSignup">Create Account</button><button class="secondary" id="cloudLogin">Login</button><button class="danger" id="cloudLogout">Logout</button><button class="success" id="cloudSyncNow">Sync Now</button></div>
-<div id="cloudStatus" class="foot">Cloud ਹਾਲੇ Connect ਨਹੀਂ ਹੈ।</div></div>
+<div class="actions"><button class="primary" id="cloudSave">Cloud Settings Save</button><button class="secondary" id="cloudSignup">Create Account</button><button class="secondary" id="cloudLogin">Login</button><button class="secondary" id="cloudForgot">Forgot Password?</button><button class="danger" id="cloudLogout">Logout</button><button class="success" id="cloudSyncNow">Sync Now</button></div>
+<div id="resetPanel" class="hidden" style="margin-top:12px;padding:12px;border:1px solid #ccd5e2;border-radius:10px"><b>ਨਵਾਂ Password ਬਣਾਓ</b><label>ਨਵਾਂ Password</label><input id="newCloudPassword" type="password" minlength="6" placeholder="ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰ"><label>ਨਵਾਂ Password ਦੁਬਾਰਾ ਲਿਖੋ</label><input id="confirmCloudPassword" type="password" minlength="6" placeholder="Password ਦੁਬਾਰਾ ਲਿਖੋ"><div class="actions"><button class="primary" id="cloudUpdatePassword">Password Update ਕਰੋ</button></div></div><div id="cloudStatus" class="foot">Cloud ਹਾਲੇ Connect ਨਹੀਂ ਹੈ।</div></div>
 </main>
 <script>
 const KEY='ks-smart-reminder-v1';let tasks=JSON.parse(localStorage.getItem(KEY)||'[]');let deferredPrompt=null;let alerted=new Set();
